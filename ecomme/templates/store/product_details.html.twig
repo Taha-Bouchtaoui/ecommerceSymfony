@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block body %}
+
+<section class="container py-5">
+
+    <nav class="mb-4">
+        <ol class="breadcrumb bg-light px-3 py-2 rounded">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_home') }}" class="text-decoration-none">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_products_by_category', {slug: product.category.slug}) }}"
+                   class="text-decoration-none">
+                    {{ product.category.name }}
+                </a>
+            </li>
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-sm">
+                <img src="{{ asset('images/placeholder.png') }}"
+                     class="img-fluid rounded"
+                     alt="{{ product.name }}">
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <span class="badge text-bg-primary mb-2">
+                {{ product.category.name }}
+            </span>
+
+            <h1 class="fw-bold mb-2">{{ product.name }}</h1>
+
+            <h3 class="text-success mb-4">
+                ${{ product.price }}
+            </h3>
+
+            <p class="text-muted mb-4">
+                {{ product.description }}
+            </p>
+
+            <form method="post"
+                  action="{{ path('app_cart_add', {id: product.id}) }}"
+                  class="mb-4">
+
+                <input type="hidden" name="_token" value="{{ csrf_token('add_item') }}">
+
+                <div class="mb-3">
+
+                    <label for="quantity" class="form-label">Quantity</label>
+
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           class="form-control w-auto"
+                           value="1"
+                           min="1"
+                           max="10">
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-dark btn-lg flex-grow-1">
+                        Add to Cart
+                    </button>
+
+                    <a href="{{ path('app_products_by_category', {slug: product.category.slug}) }}"
+                       class="btn btn-outline-secondary btn-lg">
+                        Back
+                    </a>
+
+                </div>
+
+            </form>
+
+            <div class="card border-0 bg-light p-3">
+
+                <h6 class="fw-bold mb-3">Product Details</h6>
+
+                <ul class="list-unstyled mb-0">
+                    <li><strong>SKU:</strong> PRD-{{ product.id }}</li>
+                    <li><strong>Status:</strong> <span class="text-success">Available</span></li>
+                    <li><strong>Category:</strong> {{ product.category.name }}</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Your Cart{% endblock %}
+{% block nav_cart %}active{% endblock %}
+
+{% block body %}
+
+<section class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Your Shopping Bag</h1>
+        <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">
+            Continue Shopping
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    {% if cart.cartItems is empty %}
+
+                        <div class="text-center py-5">
+                            <h5 class="text-muted">Your cart is currently empty</h5>
+                            <p class="text-muted">Add some products to continue</p>
+                        </div>
+
+                    {% else %}
+
+                        <div class="list-group list-group-flush">
+
+                            {% for item in cart.cartItems %}
+
+                                <div class="list-group-item py-3">
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <div>
+                                            <h6 class="mb-1">{{ item.product.name }}</h6>
+                                            <small class="text-muted">
+                                                Unit price: ${{ item.price }}
+                                            </small>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <div class="fw-bold">
+                                                {{ item.quantity }} × ${{ item.price }}
+                                            </div>
+                                            <div class="text-success small">
+                                                ${{ item.price * item.quantity }}
+                                            </div>
+                                        </div>
+
+                                        <form method="post"
+                                              action="{{ path('app_cart_remove', {id: item.product.id}) }}">
+
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('remove_item') }}">
+
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                Remove
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Summary</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Subtotal</span>
+                        <strong>${{ cart.total() }}</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3 text-muted">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold">Total</span>
+                        <span class="fw-bold text-success">${{ cart.total() }}</span>
+                    </div>
+
+                    <button class="btn btn-success w-100 py-2">
+                        Checkout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

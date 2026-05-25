@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block body %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="col-md-7 col-lg-5">
+
+        <div class="card border-0 shadow-lg rounded-4">
+            
+            <div class="card-header text-center bg-primary text-white py-3 rounded-top-4">
+                <h3 class="mb-0">Join Us</h3>
+                <small class="opacity-75">Create your new account</small>
+            </div>
+
+            <div class="card-body p-4">
+
+                {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.name) }}
+                        {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.name) }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.plainPassword.first, 'Password') }}
+                    {{ form_widget(form.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.plainPassword.first) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.plainPassword.second, 'Repeat Password') }}
+                    {{ form_widget(form.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.plainPassword.second) }}
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-dark btn-lg">
+                        Create Account
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+
+            </div>
+
+            <div class="card-footer text-center bg-light">
+                <small>
+                    Already registered?
+                    <a href="{{ path('app_login') }}" class="text-decoration-none">
+                        Sign in
+                    </a>
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}
